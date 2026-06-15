@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For My Wife Sumi ❤️</title>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+
+body{
+background:#05051f;
+overflow:hidden;
+color:#fff;
+}
+
+.page{
+display:none;
+height:100vh;
+padding:25px;
+text-align:center;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.active{display:flex}
+
+h1,h2{margin-bottom:20px}
+
+p{
+max-width:700px;
+line-height:1.8;
+font-size:20px;
+}
+
+button{
+margin-top:30px;
+padding:14px 28px;
+border:none;
+border-radius:40px;
+font-size:18px;
+cursor:pointer;
+background:#ff4da6;
+color:white;
+}
+
+.timer{
+font-size:22px;
+margin:20px;
+}
+
+.heart{
+position:fixed;
+font-size:25px;
+animation:fly 8s linear infinite;
+}
+
+.star{
+position:fixed;
+width:3px;
+height:3px;
+background:#fff;
+border-radius:50%;
+animation:shoot 4s linear infinite;
+}
+
+@keyframes fly{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-120vh)}
+}
+
+@keyframes shoot{
+0%{transform:translate(-100px,-100px)}
+100%{transform:translate(120vw,120vh)}
+}
+
+@media(max-width:768px){
+
+h1{font-size:28px}
+
+h2{font-size:24px}
+
+p{font-size:17px}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page active">
+
+<h1>💌 Hey my wife Sumi,<br>Please accept my sorry 🥺❤️</h1>
+
+<p>I made this little universe only for you.</p>
+
+<button onclick="next()">💖 YES</button>
+
+</div>
+
+<div class="page">
+
+<h2>🌌 Welcome To Our Universe</h2>
+
+<p>You are my favourite person in this world.</p>
+
+<button onclick="next()">Continue ❤️</button>
+
+</div>
+
+<div class="page">
+
+<h2>✨ Thank You</h2>
+
+<p>Thank you for your love, care and every beautiful moment.</p>
+
+<button onclick="next()">Continue ❤️</button>
+
+</div>
+
+<div class="page">
+
+<h2>🌹 My Favourite Human</h2>
+
+<p>Among billions of people, I would still choose you.</p>
+
+<button onclick="next()">Continue ❤️</button>
+
+</div>
+
+<div class="page">
+
+<h2>💖 My Safe Place</h2>
+
+<p>No matter what happens, you will always be my home.</p>
+
+<button onclick="next()">Continue ❤️</button>
+
+</div>
+
+<div class="page">
+
+<h2>🌍 My World Is You</h2>
+
+<p>My world is not a place. My world is you.</p>
+
+<button onclick="next()">Continue ❤️</button>
+
+</div>
+
+<div class="page">
+
+<h2>⏳ Our Love Timer</h2>
+
+<div class="timer" id="timer"></div>
+
+<button onclick="next()">Continue ❤️</button>
+
+</div>
+
+<div class="page">
+
+<h2>💍 My Promise</h2>
+
+<p>I promise to respect, support and love you every day.</p>
+
+<button onclick="next()">Continue ❤️</button>
+
+</div>
+
+<div class="page">
+
+<h2>🎁 Surprise</h2>
+
+<p>You are the best thing that ever happened to me.</p>
+
+<button onclick="finish()">Open Final Gift 🎁</button>
+
+</div>
+
+<div class="page" id="final">
+
+<h2>💖 You are my best gift 💖</h2>
+
+<p style="font-size:28px">
+
+👶 Will you be my baby's ammu? ❤️
+
+</p>
+
+</div>
+
+<script>
+
+let pages=document.querySelectorAll(".page");
+
+let current=0;
+
+function next(){
+
+pages[current].classList.remove("active");
+
+current++;
+
+pages[current].classList.add("active");
+
+}
+
+function finish(){
+
+next();
+
+for(let i=0;i<120;i++){
+
+let e=document.createElement("div");
+
+e.innerHTML="🎊";
+
+e.style.position="fixed";
+
+e.style.left=Math.random()*100+"vw";
+
+e.style.top=Math.random()*100+"vh";
+
+e.style.fontSize="30px";
+
+document.body.appendChild(e);
+
+}
+
+}
+
+for(let i=0;i<20;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=(6+Math.random()*5)+"s";
+
+document.body.appendChild(h);
+
+}
+
+for(let i=0;i<25;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(s);
+
+}
+
+function updateTimer(){
+
+let start=new Date("2021-06-19");
+
+let now=new Date();
+
+let diff=now-start;
+
+let days=Math.floor(diff/86400000);
+
+let hours=Math.floor(diff/3600000)%24;
+
+let mins=Math.floor(diff/60000)%60;
+
+document.getElementById("timer").innerHTML=
+
+days+" Days ❤️ "+hours+" Hours ❤️ "+mins+" Minutes";
+
+}
+
+setInterval(updateTimer,1000);
+
+updateTimer();
+
+</script>
+
+</body>
+</html>
